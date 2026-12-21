@@ -1,5 +1,10 @@
+/**
+Use `make` or `parse` rather than a record literal or spread. To copy a URL,
+pass its `href` to `make`. Direct writes such as `url.hash = "#details"` update
+the native URL and produce warning 111 on ReScript 13.0.0-alpha.7.
+*/
 @editor.completeFrom(URL)
-type t = UrlTypes.url = {...UrlTypes.url}
+type t = UrlTypes.url = private {...UrlTypes.url}
 
 /**
 [Read more on MDN](https://developer.mozilla.org/docs/Web/API/URL)

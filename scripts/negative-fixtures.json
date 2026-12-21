@@ -186,6 +186,66 @@
     "expectedDiagnostic": "Cannot create values of the"
   },
   {
+    "name": "a record literal cannot manufacture a native URL",
+    "fixture": "scripts/fixtures/negative/URLRecordCannotConstruct.res",
+    "features": ["WebAPI.URL"],
+    "expectedDiagnostic": "Cannot create values of the private type WebAPI.URL.t"
+  },
+  {
+    "name": "a URL constructor result cannot be copied with a spread",
+    "fixture": "scripts/fixtures/negative/URLRecordCannotSpread.res",
+    "features": ["WebAPI.URL"],
+    "expectedDiagnostic": "Cannot create values of the private type WebAPI.UrlTypes.url"
+  },
+  {
+    "name": "suppressing warning 111 does not permit URL spread copies",
+    "fixture": "scripts/fixtures/negative/URLScopedWarningCannotSpread.res",
+    "features": ["WebAPI.URL"],
+    "expectedDiagnostic": "Cannot create values of the private type WebAPI.URL.t"
+  },
+  {
+    "name": "URL.Types.url does not bypass private construction",
+    "fixture": "scripts/fixtures/negative/URLAliasCannotSpread.res",
+    "features": ["WebAPI.URL"],
+    "expectedDiagnostic": "Cannot create values of the private type WebAPI.URL.Types.url"
+  },
+  {
+    "name": "ordinary records cannot coerce into a private native URL",
+    "fixture": "scripts/fixtures/negative/URLRecordCannotCoerce.res",
+    "features": ["WebAPI.URL"],
+    "expectedDiagnostic": "is private: its values can only be built in the module that defines it"
+  },
+  {
+    "name": "a record literal cannot manufacture a native canvas",
+    "fixture": "scripts/fixtures/negative/CanvasRecordCannotConstruct.res",
+    "features": ["WebAPI.Canvas"],
+    "expectedDiagnostic": "Cannot create values of the private type WebAPI.HTMLCanvasElement.t"
+  },
+  {
+    "name": "a canvas cannot be copied with a spread",
+    "fixture": "scripts/fixtures/negative/CanvasRecordCannotSpread.res",
+    "features": ["WebAPI.Canvas"],
+    "expectedDiagnostic": "Cannot create values of the private type WebAPI.HTMLCanvasElement.t"
+  },
+  {
+    "name": "ordinary records cannot coerce into a private native canvas",
+    "fixture": "scripts/fixtures/negative/CanvasRecordCannotCoerce.res",
+    "features": ["WebAPI.Canvas"],
+    "expectedDiagnostic": "is private: its values can only be built in the module that defines it"
+  },
+  {
+    "name": "a record literal cannot manufacture a native Response",
+    "fixture": "scripts/fixtures/negative/ResponseRecordCannotConstruct.res",
+    "features": ["WebAPI.Fetch"],
+    "expectedDiagnostic": "Cannot create values of the private type WebAPI.Response.t"
+  },
+  {
+    "name": "a spread copy of an inferred Response is not a native Response",
+    "fixture": "scripts/fixtures/negative/ResponseRecordCannotSpread.res",
+    "features": ["WebAPI.Fetch"],
+    "expectedDiagnostic": "Cannot create values of the private type WebAPI.Response.t"
+  },
+  {
     "name": "ordinary records cannot coerce into a private native Response",
     "fixture": "scripts/fixtures/negative/ResponseRecordCannotCoerce.res",
     "features": ["WebAPI.Fetch"],

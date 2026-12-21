@@ -1,5 +1,14 @@
+import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+  appendFileSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -51,11 +60,16 @@ const validateTarballFiles = (files) => {
   }
 };
 
-const writeProject = (directory, sourceFile, features) => {
+const nativeRecordFixture = "tests/browser/NativeAPI__test.res";
+
+const writeProject = (directory, sourceFile, features, warningErrors = "+8") => {
   const sourceDirectory = path.join(directory, "src");
   const fixturePath = path.resolve(repoRoot, sourceFile);
-  if (!fixturePath.startsWith(`${path.join(repoRoot, "scripts")}${path.sep}`)) {
-    throw new Error(`Consumer fixture must be under scripts/: ${sourceFile}`);
+  if (
+    sourceFile !== nativeRecordFixture &&
+    !fixturePath.startsWith(`${path.join(repoRoot, "scripts")}${path.sep}`)
+  ) {
+    throw new Error(`Unexpected consumer fixture: ${sourceFile}`);
   }
   mkdirSync(sourceDirectory, { recursive: true });
   writeFileSync(path.join(directory, "package.json"), '{"type":"module"}\n');
@@ -68,7 +82,7 @@ const writeProject = (directory, sourceFile, features) => {
         dependencies:
           features === null ? ["@rescript/webapi"] : [{ name: "@rescript/webapi", features }],
         "experimental-features": { LetUnwrap: true },
-        warnings: { error: "+8" },
+        warnings: { error: warningErrors },
         "package-specs": { module: "esmodule", "in-source": true },
       },
       null,
@@ -106,6 +120,47 @@ const compile = (directory, expectedFailure = null) => {
       `Consumer did not fail with the expected diagnostic ${expectedFailure}; exit status ${result.status}:\n${output}`,
     );
   }
+  return output;
+};
+
+// Pin the alpha.7 diagnostics; revisit when private fields allow warning-free mutation.
+const checkNativeRecordWrites = (directory) => {
+  const features = ["WebAPI.URL", "WebAPI.Fetch", "WebAPI.Canvas", "WebAPI.Window"];
+  writeProject(directory, nativeRecordFixture, features);
+  const output = compile(directory);
+  const fields = ["hash", "height", "id", "pathname", "width"];
+  assert.deepEqual(
+    output.match(/Warning number \d+/g),
+    fields.map(() => "Warning number 111"),
+    output,
+  );
+  assert.deepEqual(
+    Array.from(
+      output.matchAll(/Mutation of private record field "([^"]+)"/g),
+      (match) => match[1],
+    ).sort(),
+    fields,
+    output,
+  );
+
+  writeProject(directory, nativeRecordFixture, features, "+8+111");
+  compile(directory, "Warning number 111 (configured as error)");
+  console.log("[ok] packed native writes warn on alpha.7 and fail with warning 111 as an error");
+};
+
+const checkScopedWarning = (directory) => {
+  writeProject(directory, "scripts/consumer-scoped-warning.res", ["WebAPI.URL"], "+8+111");
+  compile(directory);
+  runCommand(process.execPath, ["src/Consumer.js"], directory);
+
+  // The next binding in the same module must still treat warning 111 as an error.
+  appendFileSync(
+    path.join(directory, "src/Consumer.res"),
+    '\nlet update = () => { copy.pathname = "/updated" }\n',
+  );
+  const output = compile(directory, "Warning number 111 (configured as error)");
+  assert.match(output, /Mutation of private record field "pathname"/);
+  console.log("[ok] warning 111 suppression is local to the annotated consumer binding");
 };
 
 const verifyUnsupportedCompiler = (directory, tarballPath, version) => {
@@ -261,6 +316,9 @@ const checkConsumers = async () => {
         compile(projectDirectory, scenario.expectedFailure ?? null);
         console.log(`[ok] packed ${scenario.name} consumer`);
       }
+
+      checkNativeRecordWrites(projectDirectory);
+      checkScopedWarning(projectDirectory);
 
       writeProject(projectDirectory, "scripts/consumer-runtime.res", ["WebAPI.Fetch"]);
       compile(projectDirectory);

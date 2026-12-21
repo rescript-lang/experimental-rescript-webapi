@@ -18,6 +18,13 @@ versioning and publication.
   `TextTrackList` and `TextTrackCueList` both expose `get` for indexed access
   and `asArrayLike` for a live view without copying the list.
 
+### Native records
+
+- `URL.t` (including `URL.Types.url`) and `HTMLCanvasElement.t` are private
+  records. Create URLs with `URL.make` and obtain canvases from the DOM.
+  Direct writes update native properties and trigger [warning 111](https://rescript-lang.github.io/experimental-rescript-webapi/#warning-111-on-native-property-writes)
+  on ReScript `13.0.0-alpha.7`.
+
 ### Migration notes
 
 - `ReadableStream.getReader` and `WritableStream.getWriter` now return distinct,

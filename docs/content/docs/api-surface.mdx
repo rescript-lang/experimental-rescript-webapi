@@ -573,6 +573,9 @@ switch maybeViewport {
 ## URLs
 
 URL helpers expose constructors and static functions on the same public module.
+To copy a URL, call `WebAPI.URL.make(~url=original.href)` instead of spreading
+the record. Direct writes such as `url.hash = "#details"` are supported but
+produce [warning 111](../#warning-111-on-native-property-writes) on ReScript `13.0.0-alpha.7`.
 
 ```ReScript
 let url = WebAPI.URL.make(~url="/docs", ~base="https://rescript-lang.org")
@@ -594,6 +597,10 @@ let response = await WebAPI.Fetch.fetch(
 ```
 
 ## Canvas
+
+Obtain an `HTMLCanvasElement.t` with `WebAPI.HTMLCanvasElement.classify` on a DOM
+element. The private record permits direct writes to mutable properties such as
+`width` and `height`, subject to [warning 111](../#warning-111-on-native-property-writes).
 
 Canvas constructors use `make` and semantic `from*` names.
 

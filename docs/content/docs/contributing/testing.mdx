@@ -78,9 +78,37 @@ The development compiler and the exact version exercised by this check are ReScr
 it does not claim support for earlier compilers or stable `13.0.0`.
 
 The consumer checks reject installation with ReScript 12 and the former alpha.5 baseline.
-They also verify that a public record shape cannot be coerced into the private native Response
-type, while native construction, field reads, outward coercion to a public shape, and the
-supported File-to-Blob conversion still work.
+They also verify the supported File-to-Blob conversion and the native record cases below.
+
+## Native record pilot
+
+`npm run check:consumer` compiles `tests/browser/NativeAPI__test.res` against the installed
+tarball twice. On `13.0.0-alpha.7` it must compile with only [warning 111](../#warning-111-on-native-property-writes)
+for the five direct URL and canvas writes. With 111 promoted to an error it must fail
+for that reason. Neither build suppresses warnings. Revisit these expectations when a
+supported compiler implements warning-free private field writes; see
+[ReScript RFC #9058, section C](https://github.com/rescript-lang/rescript/issues/9058).
+
+The separate `scripts/consumer-scoped-warning.res` fixture runs the documented
+`@warning("-111")` example with 111 promoted to an error. The check then adds a
+write in a later binding and verifies that it still fails. A negative fixture
+confirms the annotation does not permit constructing a URL with a record spread.
+
+`npm run test:browser` runs `NativeAPI__test.res` in Chromium. It checks URL identity and
+serialization, a Response initializer and typed body, and a DOM-created canvas with
+inherited properties, base conversions, and a real 2D context. The packed Node runtime
+also reads a native Response body and checks outward coercion to a public shape.
+
+`npm run test:negative` checks record literals, update spreads, and coercions from
+ordinary records into `Response.t`, `URL.t`, and `HTMLCanvasElement.t`. Protect the
+backing declarations as well as the public re-exports: `URL.make` returns the backing
+type, also reachable via `URL.Types.url`. To check a negative fixture, relax only the
+corresponding privacy markers in a disposable install and verify that it then compiles.
+
+The [#403 pilot](https://github.com/rescript-lang/experimental-rescript-webapi/issues/403)
+does not cover empty private records: alpha.7 still accepts `let headers: WebAPI.Headers.t = {}`
+without creating a native Headers instance. The [generic functor boundary](https://github.com/rescript-lang/experimental-rescript-webapi/issues/417)
+is also separate.
 
 ## Why add tests?
 

@@ -12,12 +12,11 @@ type urlSearchParams = private {
 }
 
 /**
-The WebApiURL interface represents an object providing static methods used for creating object URLs.
-[See WebApiURL on MDN](https://developer.mozilla.org/docs/Web/API/URL)
-TODO: mark as private once mutating fields of private records is allowed
+The native URL record. Construct one with `URL.make` or `URL.parse`.
+[See URL on MDN](https://developer.mozilla.org/docs/Web/API/URL)
 */
 @editor.completeFrom(URL)
-type url = {
+type url = private {
   /**
     [Read more on MDN](https://developer.mozilla.org/docs/Web/API/URL/href)
     */

@@ -99,3 +99,36 @@ export {
 </Tabs>
 
 Save the ReScript sample in `src/Main.res`, then compile it with `npx rescript build`.
+
+## Warning 111 on native property writes
+
+`URL.t` and `HTMLCanvasElement.t` are private records in the alpha candidate.
+Create a URL with `WebAPI.URL.make` and obtain a canvas from the DOM. A record
+literal or spread copy would create a plain object without the native methods.
+
+Direct reads and writes still use ordinary JavaScript properties. ReScript
+`13.0.0-alpha.7` reports **warning 111** (“Mutation of private record field”) at
+the assignment, even for an explicitly mutable property:
+
+```ReScript
+let url = WebAPI.URL.make(~url="https://example.com/")
+url.hash = "#details" // Warning 111; the native URL is updated.
+let href = url.href
+```
+
+By default this is a warning, not a runtime exception. If your build treats 111
+as an error, the assignment fails to compile. For an intentional write, you can
+optionally limit suppression to the affected binding in your own code:
+
+```ReScript
+@warning("-111")
+let detailsUrl = (original: WebAPI.URL.t) => {
+  let copy = WebAPI.URL.make(~url=original.href)
+  copy.hash = "#details"
+  copy
+}
+```
+
+This silences all warning 111 diagnostics inside that binding, not just WebAPI
+writes. It does not permit constructing private records. No project-wide change
+is required. See [the pilot's scope and compiler limitations](./06-testing/#native-record-pilot).
