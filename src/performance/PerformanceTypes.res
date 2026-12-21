@@ -71,7 +71,7 @@ type performanceMeasure = {
   detail: JSON.t,
 }
 
-type performanceEntryList = unknown
+type performanceEntryList = array<performanceEntry>
 
 type performanceMarkOptions = {
   mutable detail?: JSON.t,

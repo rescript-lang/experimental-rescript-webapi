@@ -13,6 +13,43 @@ versioning and publication.
 
 ### Migration notes
 
+- `ReadableStream.getReader` and `WritableStream.getWriter` now return distinct,
+  opaque native handle identities that preserve their stream chunk type. The
+  reader identity intentionally covers both default and BYOB acquisition; no
+  default-reader-only operations are implied by that common handle. Code that
+  previously assigned these results to `unknown`-based aliases must use the
+  returned handle type. `FileSystemWritableFileStream.getWriter` and `asWritableStream`
+  now infer `unknown` for the chunk type instead of accepting a caller-selected type.
+
+- `MessageEvent.make` now represents its native default `data` as null and cannot infer a
+  caller-selected payload when data is omitted. For constructed payloads, migrate
+  `MessageEvent.make(~type_, ~eventInitDict={data: payload})` to
+  `MessageEvent.fromData(~type_, ~eventInitDict={data: payload})`; `fromData` requires `data` and
+  returns nullable data (`Null.t<'data>`): the native constructor converts an explicitly supplied
+  undefined value to null, including values such as `None` and `()`. Handle null before using the
+  payload. For example, use `MessageEvent.make(~type_="message")`
+  for a default-null event, and `MessageEvent.fromData(~type_="message", ~eventInitDict={data: "hi"})`
+  for a string event. Optional metadata remains supported in both forms.
+- `NodeFilter.t` is now caller-constructible as `{acceptNode: node => int}`. Supply that dictionary
+  directly to `Document.createTreeWalker` or `Document.createNodeIterator`; filter arguments and
+  traversal return values remain nullable native identities.
+
+- Offscreen rendering-context identities are now opaque and canonical across `DOM` and
+  `CanvasTypes`; `CanvasTypes.offscreenRenderingContext` aliases `DOM.offscreenRenderingContext`.
+  `Performance.getEntries`, `getEntriesByType`, and `getEntriesByName` return arrays of
+  `PerformanceEntry.t` rather than `unknown`. `Navigator.requestMediaKeySystemAccess` now returns
+  the concrete media-key access promise instead of a caller-selected generic promise; callers
+  should chain to `MediaKeySystemAccess` operations directly. Native promise rejection behavior
+  is unchanged, and no CDM negotiation capability is implied.
+
+- `FillStyle.toString`, `toCanvasGradient`, and `toCanvasPattern` now return options, and
+  `IntersectionObserverRoot.toElement` and `toDocument` return options. Handle `None` before using
+  a projected value. Their decoders return options of the existing supported variants, leaving
+  unrecognized values unclassified. They recognize supported values in the current realm only and
+  do not validate foreign-realm native objects. The corresponding `unsafeTo*` helpers provide
+  unchecked identity conversions for callers that already know the runtime type; prefer the
+  checked projections unless that precondition is guaranteed.
+
 - The minimum supported ReScript compiler is now `13.0.0-alpha.7` (peer range
   `>=13.0.0-alpha.7 <13.0.0`). Coercing a different type into a private record is now rejected
   by the compiler; use supported conversion helpers for native derived-to-base conversions.

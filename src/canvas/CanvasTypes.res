@@ -423,7 +423,7 @@ type textMetrics = {
   ideographicBaseline: float,
 }
 
-type offscreenRenderingContext = unknown
+type offscreenRenderingContext = DOM.offscreenRenderingContext
 
 type imageEncodeOptions = {
   @as("type") mutable type_?: string,

@@ -204,6 +204,21 @@ const checkConsumers = async () => {
         })),
         { name: "default", fixture: "scripts/consumer-default.res", features: null },
         {
+          name: "stream handle identities",
+          fixture: "scripts/consumer-stream-handles.res",
+          features: ["WebAPI.File"],
+        },
+        {
+          name: "MessageEvent and NodeFilter constructors",
+          fixture: "scripts/consumer-message-event-node-filter.res",
+          features: ["WebAPI.Messaging", "WebAPI.DOMNodes"],
+        },
+        {
+          name: "checked Canvas and observer union projections",
+          fixture: "scripts/consumer-union-projections.res",
+          features: ["WebAPI.Canvas", "WebAPI.Observers"],
+        },
+        {
           name: "concrete public types",
           fixture: "scripts/consumer-concrete-types.res",
           features: null,
@@ -222,6 +237,11 @@ const checkConsumers = async () => {
           name: "Crypto",
           fixture: "scripts/consumer-crypto.res",
           features: ["WebAPI.Crypto"],
+        },
+        {
+          name: "Navigator and Media",
+          fixture: "scripts/consumer-navigator-media.res",
+          features: ["WebAPI.Navigator", "WebAPI.Media"],
         },
         {
           name: "Fetch-only SafeFetch rejection",

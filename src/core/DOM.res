@@ -440,7 +440,7 @@ type vibratePattern =
 
 type renderingContext = unknown
 
-type offscreenRenderingContext = unknown
+type offscreenRenderingContext = private {}
 
 /**
 [See DocumentTimeline on MDN](https://developer.mozilla.org/docs/Web/API/DocumentTimeline)

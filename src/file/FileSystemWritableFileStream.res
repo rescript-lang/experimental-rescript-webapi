@@ -2,8 +2,9 @@ type t = FileTypes.fileSystemWritableFileStream = private {
   ...FileTypes.fileSystemWritableFileStream,
 }
 
-external asWritableStream: FileTypes.fileSystemWritableFileStream => FileTypes.writableStream<'w> =
-  "%identity"
+external asWritableStream: FileTypes.fileSystemWritableFileStream => FileTypes.writableStream<
+  unknown,
+> = "%identity"
 
 /**
 [Read more on MDN](https://developer.mozilla.org/docs/Web/API/WritableStream/abort)
@@ -23,7 +24,7 @@ external close: FileTypes.fileSystemWritableFileStream => promise<unit> = "close
 */
 @throws(JsExn) @send
 external getWriter: FileTypes.fileSystemWritableFileStream => FileTypes.writableStreamDefaultWriter<
-  'w,
+  unknown,
 > = "getWriter"
 
 /**

@@ -142,9 +142,11 @@ type underlyingSink<'t> = unknown
 
 type underlyingSource<'t> = unknown
 
-type readableStreamReader<'t> = unknown
+/** Opaque handle returned by either default or BYOB reader acquisition. */
+type readableStreamReader<'t>
 
-type writableStreamDefaultWriter<'t> = unknown
+/** Opaque default-writer handle for chunks of type 't. */
+type writableStreamDefaultWriter<'t>
 
 type fileSystemWriteChunkType = unknown
 

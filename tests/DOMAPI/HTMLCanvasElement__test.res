@@ -8,9 +8,10 @@ let draw = (ctx: DOM.canvasRenderingContext2D) => {
   ctx->CanvasRenderingContext2D.fillText(~text="MY TEXT", ~x=60., ~y=60.)
 
   switch ctx->CanvasRenderingContext2D.getFillStyle->FillStyle.decode {
-  | FillStyle.String(color) => Console.log(`Color: ${color}`)
-  | FillStyle.CanvasGradient(_) => Console.log("CanvasGradient")
-  | FillStyle.CanvasPattern(_) => Console.log("CanvasPattern")
+  | Some(FillStyle.String(color)) => Console.log(`Color: ${color}`)
+  | Some(FillStyle.CanvasGradient(_)) => Console.log("CanvasGradient")
+  | Some(FillStyle.CanvasPattern(_)) => Console.log("CanvasPattern")
+  | None => Console.log("Unknown fill style")
   }
 
   DomGlobal.document
