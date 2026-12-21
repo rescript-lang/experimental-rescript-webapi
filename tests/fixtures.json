@@ -49,7 +49,8 @@
     "FetchAPI/SafeFetch__test.res",
     "FileAPI/StreamHandles__test.res",
     "FetchAPI/URLSearchParams__test.res",
-    "URLAPI/URL__test.res"
+    "URLAPI/URL__test.res",
+    "VTTCueUnavailable__test.res"
   ],
   "browserRuntime": [
     "browser/OffscreenCanvas__test.res",
@@ -57,7 +58,9 @@
     "browser/BindingContracts__test.res",
     "browser/NativeAPI__test.res",
     "browser/NarrowData__test.res",
+    "browser/TextTrackCueList__test.res",
     "browser/TraversalAndMessageEvent__test.res",
-    "browser/UnionProjection__test.res"
+    "browser/UnionProjection__test.res",
+    "browser/VTTCue__test.res"
   ]
 }

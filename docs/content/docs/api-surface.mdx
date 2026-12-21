@@ -607,6 +607,49 @@ let copiedPath = WebAPI.Path2D.fromPath2D(path)
 let svgPath = WebAPI.Path2D.fromString("M0 0 L10 10")
 ```
 
+## WebVTT captions
+
+Use `WebAPI.Media` to create [WebVTT cues](https://developer.mozilla.org/docs/Web/API/VTTCue)
+and read a video’s text tracks. `VTTCue.make` takes times in seconds. Its
+`asTextTrackCue` conversion passes the same cue to the native track without copying it.
+
+```ReScript
+let addCaption = (video: WebAPI.HTMLVideoElement.t) => {
+  let track = video->WebAPI.HTMLVideoElement.addTextTrack(~kind=Captions, ~language="en")
+  track.mode = Showing
+  let cue = WebAPI.VTTCue.make(0., 0.9, "Hello")
+  cue.text = "Updated caption"
+  cue.position = Number(50.)
+  cue.line = Auto
+  track->WebAPI.TextTrack.addCue(cue->WebAPI.VTTCue.asTextTrackCue)
+  track
+}
+```
+
+`track.cues` and `track.activeCues` can be null, including when the track is disabled.
+`TextTrackCueList.asArrayLike` exposes the **live** list. `Array.fromArrayLike`
+copies its current membership in native cue order, but the cue objects are still shared.
+Not every `TextTrackCue.t` is a `VTTCue.t`; use `VTTCue.classify` before reading `text`.
+
+```ReScript
+let captionText = (track: WebAPI.TextTrack.t) =>
+  switch track.cues {
+  | Null => []
+  | Value(list) =>
+    list
+    ->WebAPI.TextTrackCueList.asArrayLike
+    ->Array.fromArrayLike
+    ->Array.filterMap(cue => cue->WebAPI.VTTCue.classify->Option.map(cue => cue.text))
+  }
+```
+
+For one cue, `TextTrackCueList.get(list, index)` reads the live list directly and
+returns `None` out of bounds. `getCueById` returns `Null` for a missing or empty ID.
+`VTTCue.classify` recognizes current-realm cues only and returns `None` if the
+constructor is unavailable. `lineAlign`, `positionAlign`, and `region` are optional
+because browser support varies. A supported region with no assignment is `Some(Null)`.
+Check `WebAPI.VTTRegion.isSupported()` before constructing a region.
+
 ## Streams
 
 Generic Web API types stay typed through their public owner modules.

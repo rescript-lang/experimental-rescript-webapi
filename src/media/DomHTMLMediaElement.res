@@ -161,7 +161,7 @@ module Impl = (
     ~kind: WebVttTypes.textTrackKind,
     ~label: string=?,
     ~language: string=?,
-  ) => WebVttTypes.textTrack = "addTextTrack"
+  ) => TextTrack.t = "addTextTrack"
 
   /**
 Returns a string that specifies whether the client can play a given media resource type.

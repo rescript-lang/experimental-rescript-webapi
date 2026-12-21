@@ -454,10 +454,13 @@
         "SpeechSynthesis",
         "SpeechSynthesisUtterance",
         "TextTrack",
+        "TextTrackCue",
         "TextTrackCueList",
         "TextTrackList",
         "TimeRanges",
-        "VideoPlaybackQuality"
+        "VideoPlaybackQuality",
+        "VTTCue",
+        "VTTRegion"
       ]
     },
     {
