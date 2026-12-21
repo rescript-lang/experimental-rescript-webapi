@@ -6,6 +6,4 @@ const { signature, typesInOwnModule } = Astro.props;
 const tree = parseSignature(signature);
 ---
 
-<div class="signature">
-  {(<SignatureItem typesInOwnModule={typesInOwnModule} item={tree} />)}
-</div>
+<div class="signature">{<SignatureItem typesInOwnModule={typesInOwnModule} item={tree} />}</div>
