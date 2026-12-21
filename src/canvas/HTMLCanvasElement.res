@@ -1,9 +1,10 @@
 /**
-Provides properties and methods for manipulating the layout and presentation of <canvas> elements. The HTMLCanvasElement interface also inherits the properties and methods of the HTMLElement interface.
+Use `HTMLCanvasElement.classify` on a DOM element rather than constructing or
+spreading a record. Direct writes to dimensions and inherited mutable properties
+update the native canvas and produce warning 111 on ReScript 13.0.0-alpha.7.
 [See HTMLCanvasElement on MDN](https://developer.mozilla.org/docs/Web/API/HTMLCanvasElement)
-TODO: mark as private once mutating fields of private records is allowed
 */
-type t = {
+type t = private {
   ...DOMTree.htmlElement,
   /**
     Gets or sets the width of a canvas element on a document.

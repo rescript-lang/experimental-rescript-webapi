@@ -39,9 +39,13 @@ implementation modules and internal type-holder modules are not part of that pub
 Bindings are maintained and corrected by hand as well as generated; the generator is not a
 reproducible source of truth for every checked-in binding.
 
-Approximately 80 bindings still carry private-record TODOs; a blanket conversion is deferred
-because the current compiler reports mutation warning 111. Generator reproducibility is also
-follow-up work, not an alpha release gate.
+The [native record pilot](../06-testing/#native-record-pilot) protects `URL.t` and
+`HTMLCanvasElement.t` against record construction and spread copies, using the
+already-private `Response.t` as a baseline. Direct writes to mutable properties still
+work but produce [warning 111](../#warning-111-on-native-property-writes) on ReScript
+`13.0.0-alpha.7`. This is not package-wide protection; further work is tracked in
+[#403](https://github.com/rescript-lang/experimental-rescript-webapi/issues/403).
+Generator reproducibility is also follow-up work, not an alpha release gate.
 
 CI uses Node 26 for ReScript compilation and Node runtime fixtures. Its Playwright suite runs
 compiled Chromium regressions for the confirmed alpha contracts, including typed byte/audio

@@ -20,6 +20,14 @@ versioning and publication.
 
 ### Migration notes
 
+- **Breaking:** `URL.t` (including `URL.Types.url`) and `HTMLCanvasElement.t` are
+  private records. Use `URL.make(~url=original.href)` to copy a URL and obtain
+  canvases through the DOM. Literals, record-update copies, and coercions from
+  plain records are rejected. Direct assignments to mutable properties still
+  generate native writes but trigger warning 111 in ReScript `13.0.0-alpha.7`.
+  Consumers treating 111 as an error must account for this at the write site;
+  see the [optional local workaround](https://rescript-lang.github.io/experimental-rescript-webapi/#warning-111-on-native-property-writes).
+
 - `ReadableStream.getReader` and `WritableStream.getWriter` now return distinct,
   opaque native handle identities that preserve their stream chunk type. The
   reader identity intentionally covers both default and BYOB acquisition; no
