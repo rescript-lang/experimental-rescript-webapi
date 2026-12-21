@@ -22,8 +22,11 @@ switch element->WebAPI.HTMLCanvasElement.classify {
   canvas.height = 20
   canvas.id = "preview"
   let base: WebAPI.HTMLElement.t = canvas->WebAPI.HTMLCanvasElement.asHTMLElement
+  assert((canvas :> WebAPI.HTMLElement.t) === base)
   assert(base.id == "preview" && canvas.width == 40 && canvas.height == 20)
   assert(canvas->WebAPI.HTMLCanvasElement.asElement === element)
+  assert(canvas->WebAPI.HTMLCanvasElement.asNode === element->WebAPI.Element.asNode)
+  assert(canvas->WebAPI.HTMLCanvasElement.asEventTarget === element->WebAPI.Element.asEventTarget)
   assert(canvas->WebAPI.HTMLCanvasElement.getAttribute("width") == Value("40"))
   assert(canvas->WebAPI.HTMLCanvasElement.getAttribute("height") == Value("20"))
   assert(canvas->WebAPI.HTMLCanvasElement.getAttribute("id") == Value("preview"))

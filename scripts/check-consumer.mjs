@@ -1,6 +1,14 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+  appendFileSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -138,6 +146,21 @@ const checkNativeRecordWrites = (directory) => {
   writeProject(directory, nativeRecordFixture, features, "+8+111");
   compile(directory, "Warning number 111 (configured as error)");
   console.log("[ok] packed native writes warn on alpha.7 and fail with warning 111 as an error");
+};
+
+const checkScopedWarning = (directory) => {
+  writeProject(directory, "scripts/consumer-scoped-warning.res", ["WebAPI.URL"], "+8+111");
+  compile(directory);
+  runCommand(process.execPath, ["src/Consumer.js"], directory);
+
+  // The next binding in the same module must still treat warning 111 as an error.
+  appendFileSync(
+    path.join(directory, "src/Consumer.res"),
+    '\nlet update = () => { copy.pathname = "/updated" }\n',
+  );
+  const output = compile(directory, "Warning number 111 (configured as error)");
+  assert.match(output, /Mutation of private record field "pathname"/);
+  console.log("[ok] warning 111 suppression is local to the annotated consumer binding");
 };
 
 const verifyUnsupportedCompiler = (directory, tarballPath, version) => {
@@ -295,6 +318,7 @@ const checkConsumers = async () => {
       }
 
       checkNativeRecordWrites(projectDirectory);
+      checkScopedWarning(projectDirectory);
 
       writeProject(projectDirectory, "scripts/consumer-runtime.res", ["WebAPI.Fetch"]);
       compile(projectDirectory);

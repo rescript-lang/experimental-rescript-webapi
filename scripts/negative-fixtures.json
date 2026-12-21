@@ -198,6 +198,12 @@
     "expectedDiagnostic": "Cannot create values of the private type WebAPI.UrlTypes.url"
   },
   {
+    "name": "suppressing warning 111 does not permit URL spread copies",
+    "fixture": "scripts/fixtures/negative/URLScopedWarningCannotSpread.res",
+    "features": ["WebAPI.URL"],
+    "expectedDiagnostic": "Cannot create values of the private type WebAPI.URL.t"
+  },
+  {
     "name": "URL.Types.url does not bypass private construction",
     "fixture": "scripts/fixtures/negative/URLAliasCannotSpread.res",
     "features": ["WebAPI.URL"],

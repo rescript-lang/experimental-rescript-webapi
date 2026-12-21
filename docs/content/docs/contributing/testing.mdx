@@ -89,7 +89,12 @@ for that reason. Neither build suppresses warnings. Revisit these expectations w
 supported compiler implements warning-free private field writes; see
 [ReScript RFC #9058, section C](https://github.com/rescript-lang/rescript/issues/9058).
 
-`npm run test:browser` runs the same source in Chromium. It checks URL identity and
+The separate `scripts/consumer-scoped-warning.res` fixture runs the documented
+`@warning("-111")` example with 111 promoted to an error. The check then adds a
+write in a later binding and verifies that it still fails. A negative fixture
+confirms the annotation does not permit constructing a URL with a record spread.
+
+`npm run test:browser` runs `NativeAPI__test.res` in Chromium. It checks URL identity and
 serialization, a Response initializer and typed body, and a DOM-created canvas with
 inherited properties, base conversions, and a real 2D context. The packed Node runtime
 also reads a native Response body and checks outward coercion to a public shape.
