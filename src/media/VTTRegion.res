@@ -17,12 +17,26 @@ type t = {
   mutable scroll: scroll,
 }
 
-/** Some browsers support `VTTCue` without exposing the `VTTRegion` constructor. */
+/**
+Checks for the native constructor. Check `cue.region->Option.isSome` separately
+before assigning a region to a cue.
+*/
 let isSupported = (): bool => %raw(`typeof globalThis.VTTRegion === "function"`)
 
 /**
-Creates a native display region. Check `WebAPI.VTTRegion.isSupported()` before calling
-`WebAPI.VTTRegion.make()` in browsers with partial WebVTT support.
+Creates a native display region.
+
+```res
+let assignRegion = (cue: WebAPI.VTTCue.t) => {
+  if cue.region->Option.isSome && WebAPI.VTTRegion.isSupported() {
+    let region = WebAPI.VTTRegion.make()
+    region.scroll = Up
+    cue.region = Some(Value(region))
+  }
+}
+```
+
+To clear a supported `region` property, assign `Some(Null)` rather than `None`.
 [Read more on MDN](https://developer.mozilla.org/docs/Web/API/VTTRegion/VTTRegion)
 */
 @new

@@ -29,20 +29,26 @@ type align =
 
 /**
 A native WebVTT cue. The timing, identifier and track fields come from `TextTrackCue`.
-Optional properties are absent in browsers that do not implement them.
+Check each optional property with `Option.isSome` before writing it. Assigning
+`None` writes JavaScript `undefined`; it does not reliably reset a native property.
 [Read more on MDN](https://developer.mozilla.org/docs/Web/API/VTTCue)
 */
 type t = {
   ...TextTrackCue.t,
-  /** `None` if unsupported; `Some(Null)` if supported but no region is assigned. */
+  /**
+  Check `cue.region->Option.isSome` before writing. Assign `Some(Value(region))`
+  to attach a region or `Some(Null)` to clear it. `None` means unsupported.
+  */
   mutable region?: Null.t<VTTRegion.t>,
   mutable vertical: direction,
   mutable snapToLines: bool,
   /** A line number when snapping to lines, otherwise a percentage, or `Auto`. */
   mutable line: lineAndPosition,
+  /** `if cue.lineAlign->Option.isSome { cue.lineAlign = Some(End) }` */
   mutable lineAlign?: lineAlign,
   /** A percentage along the writing direction, or `Auto`. */
   mutable position: lineAndPosition,
+  /** `if cue.positionAlign->Option.isSome { cue.positionAlign = Some(LineLeft) }` */
   mutable positionAlign?: positionAlign,
   /** Cue size as a percentage from 0 to 100. */
   mutable size: float,

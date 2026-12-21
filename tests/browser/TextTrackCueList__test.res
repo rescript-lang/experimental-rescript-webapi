@@ -1,12 +1,26 @@
 let video: HTMLVideoElement.t = %raw(`document.createElement("video")`)
+let tracks = video.textTracks
+let liveTracks = tracks->TextTrackList.asArrayLike
+assert(tracks->TextTrackList.get(0) == None)
+assert(liveTracks->Array.fromArrayLike->Array.length == 0)
+
 let track = video->HTMLVideoElement.addTextTrack(~kind=Subtitles)
+let trackSnapshot = liveTracks->Array.fromArrayLike
+let second = video->HTMLVideoElement.addTextTrack(~kind=Captions)
+assert(trackSnapshot->Array.length == 1 && trackSnapshot[0] === Some(track))
+assert(tracks.length == 2 && liveTracks->Array.fromArrayLike->Array.length == 2)
+assert(tracks->TextTrackList.get(0) === Some(track))
+assert(tracks->TextTrackList.get(1) === Some(second))
+assert(tracks->TextTrackList.get(-1) == None && tracks->TextTrackList.get(2) == None)
+assert(tracks->TextTrackList.getTrackById("missing") == Null)
+
 track.mode = Disabled
 assert(track.cues == Null && track.activeCues == Null)
 track.mode = Hidden
 
-switch track.cues {
-| Null => assert(false)
-| Value(list) =>
+switch tracks->TextTrackList.get(0)->Option.flatMap(track => track.cues->Null.toOption) {
+| None => assert(false)
+| Some(list) =>
   let live = list->TextTrackCueList.asArrayLike
   assert(list.length == 0 && live->Array.fromArrayLike->Array.length == 0)
   assert(list->TextTrackCueList.get(0) == None)

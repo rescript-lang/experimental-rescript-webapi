@@ -5,9 +5,13 @@ let addCaption = (video: WebAPI.HTMLVideoElement.t) => {
   cue.text = "Updated"
   cue.position = Number(50.)
   cue.line = Auto
-  cue.lineAlign = Some(Start)
-  cue.positionAlign = Some(LineLeft)
-  if WebAPI.VTTRegion.isSupported() {
+  if cue.lineAlign->Option.isSome {
+    cue.lineAlign = Some(End)
+  }
+  if cue.positionAlign->Option.isSome {
+    cue.positionAlign = Some(LineLeft)
+  }
+  if cue.region->Option.isSome && WebAPI.VTTRegion.isSupported() {
     let region = WebAPI.VTTRegion.make()
     region.scroll = Up
     cue.region = Some(Value(region))
@@ -17,6 +21,12 @@ let addCaption = (video: WebAPI.HTMLVideoElement.t) => {
   track->WebAPI.TextTrack.addCue(base)
   track->WebAPI.TextTrack.removeCue(base)
   fragment
+}
+
+let readTracks = (video: WebAPI.HTMLVideoElement.t) => {
+  let live: Array.arrayLike<WebAPI.TextTrack.t> = video.textTracks->WebAPI.TextTrackList.asArrayLike
+  let first: option<WebAPI.TextTrack.t> = video.textTracks->WebAPI.TextTrackList.get(0)
+  (live->Array.fromArrayLike, first)
 }
 
 let readCues = (list: WebAPI.TextTrackCueList.t) => {

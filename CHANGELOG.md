@@ -15,8 +15,8 @@ versioning and publication.
 
 - Create and edit native cues with `VTTCue.make`, pass them to tracks with
   `VTTCue.asTextTrackCue`, and narrow base cues with `VTTCue.classify`.
-  `TextTrackCueList.get` and `asArrayLike` provide indexed and live array-like
-  access to `TextTrackCue.t` values without copying the list.
+  `TextTrackList` and `TextTrackCueList` both expose `get` for indexed access
+  and `asArrayLike` for a live view without copying the list.
 
 ### Migration notes
 
