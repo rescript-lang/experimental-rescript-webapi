@@ -6,12 +6,13 @@ let writable: WebAPI.WritableStream.t<string> = WebAPI.WritableStream.make()
 let writer: WebAPI.FileTypes.writableStreamDefaultWriter<string> =
   writable->WebAPI.WritableStream.getWriter
 
-let checkFileSystemWriter = (fileStream: WebAPI.FileSystemWritableFileStream.t) => {
-  let filesystemWriter: WebAPI.FileTypes.writableStreamDefaultWriter<unknown> =
-    fileStream->WebAPI.FileSystemWritableFileStream.getWriter
-  let convertedWriter: WebAPI.FileTypes.writableStreamDefaultWriter<unknown> =
-    fileStream
-    ->WebAPI.FileSystemWritableFileStream.asWritableStream
-    ->WebAPI.WritableStream.getWriter
-  (filesystemWriter, convertedWriter)
-}
+@val external fileStreamForDirectWriter: WebAPI.FileSystemWritableFileStream.t =
+  "fileStreamForDirectWriter"
+@val external fileStreamForConvertedWriter: WebAPI.FileSystemWritableFileStream.t =
+  "fileStreamForConvertedWriter"
+
+let filesystemWriter = fileStreamForDirectWriter->WebAPI.FileSystemWritableFileStream.getWriter
+let convertedWriter =
+  fileStreamForConvertedWriter
+  ->WebAPI.FileSystemWritableFileStream.asWritableStream
+  ->WebAPI.WritableStream.getWriter

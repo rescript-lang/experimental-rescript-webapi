@@ -613,12 +613,10 @@ Generic Web API types stay typed through their public owner modules.
 
 ```ReScript
 let stream: WebAPI.ReadableStream.t<string> = WebAPI.ReadableStream.make()
-let reader: WebAPI.FileTypes.readableStreamReader<string> =
-  stream->WebAPI.ReadableStream.getReader
+let reader = stream->WebAPI.ReadableStream.getReader
 
 let writable: WebAPI.WritableStream.t<string> = WebAPI.WritableStream.make()
-let writer: WebAPI.FileTypes.writableStreamDefaultWriter<string> =
-  writable->WebAPI.WritableStream.getWriter
+let writer = writable->WebAPI.WritableStream.getWriter
 ```
 
 Reader and writer handles are opaque, distinct native identities. Their type
@@ -627,7 +625,9 @@ used as a writer and a handle for one chunk type cannot be assigned as a handle
 for another. `getReader(~options={mode: Byob})` returns the same opaque reader
 identity as default acquisition: this binding does not expose reader-specific
 operations, and that shared identity does not imply default-reader-only
-capabilities. `FileSystemWritableFileStream.t` remains a specialized native
-identity; use its provided conversion when passing it to the ordinary writable
-stream API. The filesystem stream's chunk type is not made more specific by
-these handle types.
+capabilities.
+
+`FileSystemWritableFileStream.getWriter` and `FileSystemWritableFileStream.asWritableStream`
+both use the filesystem binding's `unknown` chunk type. If you previously
+specified a chunk type such as `string` on either result, remove that annotation
+and let ReScript infer the type from the stream.

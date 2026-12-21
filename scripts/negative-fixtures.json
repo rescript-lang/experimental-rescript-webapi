@@ -96,6 +96,18 @@
     "expectedDiagnostic": "readableStreamReader<string>"
   },
   {
+    "name": "filesystem writer cannot claim a caller-selected chunk type",
+    "fixture": "scripts/fixtures/negative/FileSystemWriterCannotClaimChunk.res",
+    "features": ["WebAPI.File"],
+    "expectedDiagnostic": "This has type: WebAPI.FileTypes.writableStreamDefaultWriter<unknown>"
+  },
+  {
+    "name": "converted filesystem writer cannot claim a caller-selected chunk type",
+    "fixture": "scripts/fixtures/negative/FileSystemConvertedWriterCannotClaimChunk.res",
+    "features": ["WebAPI.File"],
+    "expectedDiagnostic": "This has type: WebAPI.FileTypes.writableStreamDefaultWriter<unknown>"
+  },
+  {
     "name": "stream writer preserves chunk type",
     "fixture": "scripts/fixtures/negative/StreamWriterChunkMustMatch.res",
     "features": ["WebAPI.File"],

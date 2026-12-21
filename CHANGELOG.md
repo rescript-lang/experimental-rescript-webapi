@@ -18,8 +18,8 @@ versioning and publication.
   reader identity intentionally covers both default and BYOB acquisition; no
   default-reader-only operations are implied by that common handle. Code that
   previously assigned these results to `unknown`-based aliases must use the
-  returned handle type. `FileSystemWritableFileStream` remains compatible with
-  the writable-stream writer API.
+  returned handle type. `FileSystemWritableFileStream.getWriter` and `asWritableStream`
+  now infer `unknown` for the chunk type instead of accepting a caller-selected type.
 
 - `MessageEvent.make` now represents its native default `data` as null and cannot infer a
   caller-selected payload when data is omitted. For constructed payloads, migrate
