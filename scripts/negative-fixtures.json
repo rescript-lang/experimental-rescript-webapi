@@ -186,6 +186,24 @@
     "expectedDiagnostic": "Cannot create values of the"
   },
   {
+    "name": "a backing record literal cannot manufacture a native visual viewport",
+    "fixture": "scripts/fixtures/negative/VisualViewportRecordCannotConstruct.res",
+    "features": ["WebAPI.Window"],
+    "expectedDiagnostic": "Cannot create values of the private type WebAPI.VisualViewportTypes.visualViewport"
+  },
+  {
+    "name": "a visual viewport cannot be copied through its backing type",
+    "fixture": "scripts/fixtures/negative/VisualViewportRecordCannotSpread.res",
+    "features": ["WebAPI.Window"],
+    "expectedDiagnostic": "Cannot create values of the private type WebAPI.VisualViewportTypes.visualViewport"
+  },
+  {
+    "name": "ordinary records cannot coerce into a private visual viewport",
+    "fixture": "scripts/fixtures/negative/VisualViewportRecordCannotCoerce.res",
+    "features": ["WebAPI.Window"],
+    "expectedDiagnostic": "is private: its values can only be built in the module that defines it"
+  },
+  {
     "name": "a record literal cannot manufacture a native URL",
     "fixture": "scripts/fixtures/negative/URLRecordCannotConstruct.res",
     "features": ["WebAPI.URL"],

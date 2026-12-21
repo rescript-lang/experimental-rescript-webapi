@@ -555,7 +555,10 @@ iframe may not match. Enable the `WebAPI.HTML` feature for HTML-specific classif
 
 ## Visual Viewport
 
-`Window.visualViewport` returns a nullable `WebAPI.VisualViewport.t`.
+`Window.visualViewport` returns a nullable `WebAPI.VisualViewport.t`. Read
+dimensions directly from this private record. To use the same native object
+as an event target, call `WebAPI.VisualViewport.asEventTarget`. A record
+literal or spread copy would lack the browser's event methods.
 
 ```ReScript
 let maybeViewport = WebAPI.DOM.window

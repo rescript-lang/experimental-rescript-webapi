@@ -61,12 +61,14 @@ const validateTarballFiles = (files) => {
 };
 
 const nativeRecordFixture = "tests/browser/NativeAPI__test.res";
+const visualViewportFixture = "tests/browser/VisualViewport__test.res";
 
 const writeProject = (directory, sourceFile, features, warningErrors = "+8") => {
   const sourceDirectory = path.join(directory, "src");
   const fixturePath = path.resolve(repoRoot, sourceFile);
   if (
     sourceFile !== nativeRecordFixture &&
+    sourceFile !== visualViewportFixture &&
     !fixturePath.startsWith(`${path.join(repoRoot, "scripts")}${path.sep}`)
   ) {
     throw new Error(`Unexpected consumer fixture: ${sourceFile}`);
@@ -258,6 +260,11 @@ const checkConsumers = async () => {
               : `The module or file WebAPI.${consumer.missingModule} can\'t be found.`,
         })),
         { name: "default", fixture: "scripts/consumer-default.res", features: null },
+        {
+          name: "Window-only VisualViewport",
+          fixture: visualViewportFixture,
+          features: ["WebAPI.Window"],
+        },
         {
           name: "stream handle identities",
           fixture: "scripts/consumer-stream-handles.res",

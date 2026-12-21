@@ -38,7 +38,7 @@
     "WebWorkersAPI/SharedWorker__test.res",
     "NarrowDataAliases__test.res"
   ],
-  "documentationExamples": ["Fetch__test.res", "VisualViewport__test.res"],
+  "documentationExamples": ["Fetch__test.res"],
   "nodeRuntime": [
     "PerformanceAPI/PerformanceEntries__test.res",
     "DOMAPI/Classify__test.res",
@@ -61,6 +61,7 @@
     "browser/TextTrackCueList__test.res",
     "browser/TraversalAndMessageEvent__test.res",
     "browser/UnionProjection__test.res",
+    "browser/VisualViewport__test.res",
     "browser/VTTCue__test.res"
   ]
 }
