@@ -61,6 +61,7 @@ const validateTarballFiles = (files) => {
 };
 
 const nativeRecordFixture = "tests/browser/NativeAPI__test.res";
+const observerEntriesFixture = "tests/browser/ObserverEntries__test.res";
 const visualViewportFixture = "tests/browser/VisualViewport__test.res";
 
 const writeProject = (directory, sourceFile, features, warningErrors = "+8") => {
@@ -68,6 +69,7 @@ const writeProject = (directory, sourceFile, features, warningErrors = "+8") => 
   const fixturePath = path.resolve(repoRoot, sourceFile);
   if (
     sourceFile !== nativeRecordFixture &&
+    sourceFile !== observerEntriesFixture &&
     sourceFile !== visualViewportFixture &&
     !fixturePath.startsWith(`${path.join(repoRoot, "scripts")}${path.sep}`)
   ) {
@@ -264,6 +266,11 @@ const checkConsumers = async () => {
           name: "Window-only VisualViewport",
           fixture: visualViewportFixture,
           features: ["WebAPI.Window"],
+        },
+        {
+          name: "observer entries and options",
+          fixture: observerEntriesFixture,
+          features: ["WebAPI.Observers"],
         },
         {
           name: "stream handle identities",
