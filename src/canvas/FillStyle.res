@@ -12,6 +12,24 @@ let toCanvasPattern = (_t: CanvasTypes.fillStyle): option<CanvasTypes.canvasPatt
   %raw(`typeof globalThis.CanvasPattern === "function" && _t instanceof globalThis.CanvasPattern ? _t : undefined`)
 
 /**
+Returns the fill style as a string without checking its runtime type. Use only when the caller
+knows the style is a string; otherwise use `toString` and handle `None`.
+ */
+external unsafeToString: CanvasTypes.fillStyle => string = "%identity"
+
+/**
+Returns the fill style as a gradient without checking its runtime type. Use only when the caller
+knows the style is a gradient; otherwise use `toCanvasGradient` and handle `None`.
+ */
+external unsafeToCanvasGradient: CanvasTypes.fillStyle => CanvasTypes.canvasGradient = "%identity"
+
+/**
+Returns the fill style as a pattern without checking its runtime type. Use only when the caller
+knows the style is a pattern; otherwise use `toCanvasPattern` and handle `None`.
+ */
+external unsafeToCanvasPattern: CanvasTypes.fillStyle => CanvasTypes.canvasPattern = "%identity"
+
+/**
 Represents a decoded version of the abstract `fillStyle` type, used in Context2D.
  */
 type decoded =

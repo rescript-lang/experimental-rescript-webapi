@@ -7,6 +7,7 @@ let gradientStyle = FillStyle.fromCanvasGradient(gradient)
 assert(FillStyle.toCanvasGradient(gradientStyle) == Some(gradient))
 assert(FillStyle.toCanvasPattern(gradientStyle) == None)
 assert(FillStyle.toString(gradientStyle) == None)
+assert(FillStyle.unsafeToCanvasGradient(gradientStyle) == gradient)
 assert(FillStyle.decode(gradientStyle) == Some(FillStyle.CanvasGradient(gradient)))
 
 let patternCanvas = %raw(`document.createElement("canvas")`)
@@ -21,17 +22,20 @@ assert(FillStyle.toCanvasPattern(patternStyle) == Some(pattern))
 assert(FillStyle.toCanvasGradient(patternStyle) == None)
 assert(FillStyle.toString(patternStyle) == None)
 assert(FillStyle.decode(patternStyle) == Some(FillStyle.CanvasPattern(pattern)))
+assert(FillStyle.unsafeToCanvasPattern(patternStyle) == pattern)
 
 let stringStyle = FillStyle.fromString("teal")
 assert(FillStyle.toString(stringStyle) == Some("teal"))
 assert(FillStyle.toCanvasGradient(stringStyle) == None)
 assert(FillStyle.toCanvasPattern(stringStyle) == None)
 assert(FillStyle.decode(stringStyle) == Some(FillStyle.String("teal")))
+assert(FillStyle.unsafeToString(stringStyle) == "teal")
 
 let element = DomGlobal.document->Document.createElement("div")
 let elementRoot = IntersectionObserverRoot.fromElement(element)
 assert(IntersectionObserverRoot.toElement(elementRoot) == Some(element))
 assert(IntersectionObserverRoot.toDocument(elementRoot) == None)
+assert(IntersectionObserverRoot.unsafeToElement(elementRoot) == element)
 
 assert(IntersectionObserverRoot.decode(elementRoot) ==
   Some(IntersectionObserverRoot.Element(element)))
@@ -39,6 +43,7 @@ assert(IntersectionObserverRoot.decode(elementRoot) ==
 let documentRoot = IntersectionObserverRoot.fromDocument(DomGlobal.document)
 assert(IntersectionObserverRoot.toDocument(documentRoot) == Some(DomGlobal.document))
 assert(IntersectionObserverRoot.toElement(documentRoot) == None)
+assert(IntersectionObserverRoot.unsafeToDocument(documentRoot) == DomGlobal.document)
 
 assert(IntersectionObserverRoot.decode(documentRoot) ==
   Some(IntersectionObserverRoot.Document(DomGlobal.document)))

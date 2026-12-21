@@ -46,7 +46,9 @@ versioning and publication.
   `IntersectionObserverRoot.toElement` and `toDocument` return options. Handle `None` before using
   a projected value. Their decoders return options of the existing supported variants, leaving
   unrecognized values unclassified. They recognize supported values in the current realm only and
-  do not validate foreign-realm native objects.
+  do not validate foreign-realm native objects. The corresponding `unsafeTo*` helpers provide
+  unchecked identity conversions for callers that already know the runtime type; prefer the
+  checked projections unless that precondition is guaranteed.
 
 - The minimum supported ReScript compiler is now `13.0.0-alpha.7` (peer range
   `>=13.0.0-alpha.7 <13.0.0`). Coercing a different type into a private record is now rejected

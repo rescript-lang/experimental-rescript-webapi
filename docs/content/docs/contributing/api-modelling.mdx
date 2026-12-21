@@ -59,6 +59,10 @@ return options. Their decoders return an option of the existing supported varian
 cannot recognize in the current JavaScript realm remain unclassified. These decoders are not
 cross-realm validators: foreign-realm native objects may not narrow successfully, and unavailable
 DOM constructors do not match.
+Each checked projection has a corresponding `unsafeTo*` identity conversion for code that already
+knows the value's runtime variant. These conversions do not check or validate the value; callers
+must guarantee the target type. Prefer the checked projection and handle `None` whenever that
+precondition is not guaranteed.
 
 Keep null and empty states explicit when they are part of the browser contract. Use `Null.t`
 for nullable results and variants for meaningful empty values; do not replace native results
