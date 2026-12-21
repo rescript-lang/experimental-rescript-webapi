@@ -4,14 +4,34 @@ type messageEventSource = WebSocketsTypes.messageEventSource
 
 type messageEvent<'t> = WebSocketsTypes.messageEvent<'t>
 type messageEventInit<'t> = WebSocketsTypes.messageEventInit<'t>
+type messageEventDataInit<'t> = WebSocketsTypes.messageEventDataInit<'t>
 
 type t<'t> = messageEvent<'t>
 
 /**
-[Read more on MDN](https://developer.mozilla.org/docs/Web/API/MessageEvent)
+Constructs a MessageEvent whose data is the native default null. Use fromData
+when providing an explicit payload; event metadata remains optional.
+[Read more on MDN](https://developer.mozilla.org/docs/Web/API/MessageEvent/MessageEvent)
 */
 @new
-external make: (~type_: string, ~eventInitDict: messageEventInit<'t>=?) => t<'t> = "MessageEvent"
+external make: (
+  ~type_: string,
+  ~eventInitDict: messageEventInit<Null.t<unit>>=?,
+) => t<Null.t<unit>> = "MessageEvent"
+
+/**
+Constructs a MessageEvent with an explicitly supplied data field. Unlike make,
+the initializer must contain data; metadata fields remain optional. The native
+constructor converts an explicit undefined value to null, so the returned data
+is nullable even when the supplied value's type is not. Handle Null.t before
+using the payload.
+[Read more on MDN](https://developer.mozilla.org/docs/Web/API/MessageEvent/MessageEvent)
+*/
+@new
+external fromData: (
+  ~type_: string,
+  ~eventInitDict: messageEventDataInit<'data>,
+) => t<Null.t<'data>> = "MessageEvent"
 
 external asEvent: t<'t> => event = "%identity"
 

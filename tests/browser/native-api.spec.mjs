@@ -29,6 +29,20 @@ test("browser runtime fixtures execute in Chromium", async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
+test("unsupported media key system request rejects without negotiation", async ({ page }) => {
+  await page.goto("/tests/browser/index.html");
+  const rejected = await page.evaluate(async () => {
+    const { request } = await import("/tests/browser/UnsupportedMediaKeySystem__test.js");
+    try {
+      await request();
+      return false;
+    } catch {
+      return true;
+    }
+  });
+  expect(rejected).toBe(true);
+});
+
 test("browser error details preserve BigInt and cyclic ReScript failures", async ({ page }) => {
   await page.goto("/tests/browser/index.html");
   const failures = await page.evaluate(async () => {

@@ -1,9 +1,81 @@
 [
   {
+    "name": "default MessageEvent cannot claim non-null data",
+    "fixture": "scripts/fixtures/negative/MessageEventDefaultIsNull.res",
+    "features": ["WebAPI.Messaging"],
+    "expectedDiagnostic": "expected to have type: WebAPI.MessageEvent.t<string>"
+  },
+  {
+    "name": "MessageEvent.fromData requires data",
+    "fixture": "scripts/fixtures/negative/MessageEventFromDataRequiresData.res",
+    "features": ["WebAPI.Messaging"],
+    "expectedDiagnostic": "required record fields are missing: data"
+  },
+  {
+    "name": "MessageEvent.fromData result is nullable for option payload",
+    "fixture": "scripts/fixtures/negative/MessageEventFromDataOptionIsNullable.res",
+    "features": ["WebAPI.Messaging"],
+    "expectedDiagnostic": "WebAPI.MessageEvent.t<option<string>>"
+  },
+  {
+    "name": "MessageEvent.fromData result is nullable for unit payload",
+    "fixture": "scripts/fixtures/negative/MessageEventFromDataUnitIsNullable.res",
+    "features": ["WebAPI.Messaging"],
+    "expectedDiagnostic": "WebAPI.MessageEvent.t<unit>"
+  },
+  {
+    "name": "MessageEvent.fromData result is nullable for string payload",
+    "fixture": "scripts/fixtures/negative/MessageEventFromDataStringIsNullable.res",
+    "features": ["WebAPI.Messaging"],
+    "expectedDiagnostic": "WebAPI.MessageEvent.t<string>"
+  },
+  {
+    "name": "NodeFilter callback has native node and integer result",
+    "fixture": "scripts/fixtures/negative/NodeFilterRejectsWrongCallback.res",
+    "features": ["WebAPI.DOMNodes"],
+    "expectedDiagnostic": "pattern was expected which matches values of type WebAPI.DOMTree.node"
+  },
+  {
+    "name": "MessageEvent.fromData rejects optional data initializers",
+    "fixture": "scripts/fixtures/negative/MessageEventFromDataRejectsOptionalData.res",
+    "features": ["WebAPI.Messaging"],
+    "expectedDiagnostic": "messageEventInit<string>"
+  },
+  {
+    "name": "NodeFilter callback must return an integer",
+    "fixture": "scripts/fixtures/negative/NodeFilterRejectsWrongCallbackResult.res",
+    "features": ["WebAPI.DOMNodes"],
+    "expectedDiagnostic": "This has type: string"
+  },
+  {
+    "name": "Canvas fill style projection requires option handling",
+    "fixture": "scripts/fixtures/negative/UnionProjectionMustBeChecked.res",
+    "features": ["WebAPI.Canvas"],
+    "expectedDiagnostic": "This has type:"
+  },
+  {
     "name": "expected compiler diagnostic matching",
     "fixture": "scripts/fixtures/negative/DiagnosticMatching.res",
     "features": null,
     "expectedDiagnostic": "This has type: string"
+  },
+  {
+    "name": "offscreen contexts reject unrelated values",
+    "fixture": "scripts/fixtures/negative/OffscreenContextRejectsUnrelated.res",
+    "features": ["WebAPI.DOM"],
+    "expectedDiagnostic": "offscreenRenderingContext"
+  },
+  {
+    "name": "performance entry lists reject unrelated arrays",
+    "fixture": "scripts/fixtures/negative/PerformanceEntriesRejectUnrelated.res",
+    "features": ["WebAPI.Performance"],
+    "expectedDiagnostic": "performanceEntry"
+  },
+  {
+    "name": "media-key access promise is concrete",
+    "fixture": "scripts/fixtures/negative/MediaKeyAccessPromiseIsConcrete.res",
+    "features": ["WebAPI.Navigator"],
+    "expectedDiagnostic": "mediaKeySystemAccess"
   },
   {
     "name": "native request bytes are not an ordinary array",
@@ -16,6 +88,30 @@
     "fixture": "scripts/fixtures/negative/BodyInitRejectsStringStream.res",
     "features": ["WebAPI.Fetch"],
     "expectedDiagnostic": "This has type:"
+  },
+  {
+    "name": "stream reader cannot be used as writer",
+    "fixture": "scripts/fixtures/negative/StreamReaderIsNotWriter.res",
+    "features": ["WebAPI.File"],
+    "expectedDiagnostic": "readableStreamReader<string>"
+  },
+  {
+    "name": "stream writer preserves chunk type",
+    "fixture": "scripts/fixtures/negative/StreamWriterChunkMustMatch.res",
+    "features": ["WebAPI.File"],
+    "expectedDiagnostic": "writableStreamDefaultWriter<string>"
+  },
+  {
+    "name": "stream reader rejects unrelated native handle",
+    "fixture": "scripts/fixtures/negative/StreamReaderRejectsUnrelatedNative.res",
+    "features": ["WebAPI.File"],
+    "expectedDiagnostic": "readableStreamReader<string>"
+  },
+  {
+    "name": "stream reader preserves chunk type",
+    "fixture": "scripts/fixtures/negative/StreamReaderChunkMustMatch.res",
+    "features": ["WebAPI.File"],
+    "expectedDiagnostic": "readableStreamReader<string>"
   },
   {
     "name": "Response rejects non-byte stream chunks",

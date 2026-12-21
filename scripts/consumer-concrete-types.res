@@ -17,6 +17,8 @@ let canvasGradient: WebAPI.CanvasGradient.t => WebAPI.CanvasGradient.t = value =
 let canvasPattern: WebAPI.CanvasPattern.t => WebAPI.CanvasPattern.t = value => value
 let canvasRenderingContext2D: WebAPI.CanvasRenderingContext2D.t => WebAPI.CanvasRenderingContext2D.t = value =>
   value
+let offscreenContextAlias: WebAPI.CanvasTypes.offscreenRenderingContext =>
+  WebAPI.DOM.offscreenRenderingContext = value => value
 let imageBitmap: WebAPI.ImageBitmap.t => WebAPI.ImageBitmap.t = value => value
 let imageBitmapRenderingContext: WebAPI.ImageBitmapRenderingContext.t => WebAPI.ImageBitmapRenderingContext.t = value =>
   value
@@ -75,10 +77,17 @@ let mediaCapabilities: WebAPI.MediaCapabilities.t => WebAPI.MediaCapabilities.t 
 let mediaKeyStatusMap: WebAPI.MediaKeyStatusMap.t => WebAPI.MediaKeyStatusMap.t = value => value
 let mediaKeySystemAccess: WebAPI.MediaKeySystemAccess.t => WebAPI.MediaKeySystemAccess.t = value =>
   value
+let mediaAccessRequest: (
+  WebAPI.Navigator.t,
+  ~keySystem: string,
+  ~supportedConfigurations: array<WebAPI.EncryptedMediaExtensionsTypes.mediaKeySystemConfiguration>,
+) => promise<WebAPI.MediaKeySystemAccess.t> = WebAPI.Navigator.requestMediaKeySystemAccess
 let mediaKeys: WebAPI.MediaKeys.t => WebAPI.MediaKeys.t = value => value
 let textTrackCueList: WebAPI.TextTrackCueList.t => WebAPI.TextTrackCueList.t = value => value
 let performanceEntry: WebAPI.PerformanceEntry.t => WebAPI.PerformanceEntry.t = value => value
 let performanceMark: WebAPI.PerformanceMark.t => WebAPI.PerformanceMark.t = value => value
+let performanceEntries: WebAPI.Performance.Types.performance => array<WebAPI.PerformanceEntry.t> = value =>
+  WebAPI.Performance.getEntries(value)
 let clients: WebAPI.Clients.t => WebAPI.Clients.t = value => value
 let navigationPreloadManager: WebAPI.NavigationPreloadManager.t => WebAPI.NavigationPreloadManager.t = value =>
   value

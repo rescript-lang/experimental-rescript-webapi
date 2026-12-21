@@ -9,3 +9,8 @@ let _fromUnderlyingSourceWithStrategy = ReadableStream.fromUnderlyingSource(
   underlyingSource,
   ~strategy,
 )
+
+let stringReader: FileTypes.readableStreamReader<string> = _make->ReadableStream.getReader
+
+let stringWriter: FileTypes.writableStreamDefaultWriter<string> =
+  WritableStream.make()->WritableStream.getWriter

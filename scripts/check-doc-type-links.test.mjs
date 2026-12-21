@@ -3,6 +3,7 @@ import test from "node:test";
 
 import { createPublicTypeTargets, parsePublicTypeAliases } from "../docs/typeLinks.js";
 import { parameterParts, signatureParts } from "../docs/signatureParts.js";
+import { parseSignature } from "../docs/signatureParser.js";
 
 const signatureText = (parts) => parts.map((part) => part.text).join("");
 const constructor = (path, genericTypeParameters = []) => ({
@@ -34,6 +35,25 @@ test("preserves link paths and separators in nested generic type signatures", ()
     parts.filter((part) => part.path).map((part) => part.path),
     ["result", "WebAPI.Response.t", "option"],
   );
+});
+
+test("parses native callback signatures from compiler-rendered record fields", () => {
+  const signature = parseSignature("WebAPI.DOMTree.node => int");
+  assert.deepEqual(signature, {
+    kind: "function",
+    parameters: [
+      {
+        optional: false,
+        type: {
+          kind: "constructor",
+          path: "WebAPI.DOMTree.node",
+          genericTypeParameters: [],
+        },
+      },
+    ],
+    returnType: { kind: "constructor", path: "int", genericTypeParameters: [] },
+  });
+  assert.equal(signatureText(signatureParts(signature)), "(WebAPI.DOMTree.node) => int");
 });
 
 test("renders callbacks, tuple returns, and compiler-rendered type expressions", () => {

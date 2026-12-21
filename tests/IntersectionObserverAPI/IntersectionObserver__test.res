@@ -21,9 +21,10 @@ let observer2 = IObserver.make(
 switch observer2.root->Null.toOption {
 | Some(root) =>
   switch root->IRoot.decode {
-  | Element(_) => Console.log("Element")
-  | Document(_) => Console.log("Document")
-  | Null => Console.log("Null")
+  | Some(Element(_)) => Console.log("Element")
+  | Some(Document(_)) => Console.log("Document")
+  | Some(Null) => Console.log("Null")
+  | None => Console.log("Unsupported root")
   }
 | None => Console.log("Null")
 }
