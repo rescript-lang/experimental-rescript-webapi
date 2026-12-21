@@ -1,5 +1,23 @@
 [
   {
+    "name": "text track cue snapshots do not assume every cue is WebVTT",
+    "fixture": "scripts/fixtures/negative/TextTrackCueListIsNotVTTCueList.res",
+    "features": ["WebAPI.Media"],
+    "expectedDiagnostic": "This has type: array<WebAPI.TextTrackCue.t>"
+  },
+  {
+    "name": "a base cue must be narrowed before reading WebVTT text",
+    "fixture": "scripts/fixtures/negative/TextTrackCueHasNoText.res",
+    "features": ["WebAPI.Media"],
+    "expectedDiagnostic": "The field text does not belong to type WebAPI.TextTrackCue.t"
+  },
+  {
+    "name": "WebVTT line settings require a number or Auto variant",
+    "fixture": "scripts/fixtures/negative/VTTCueRejectsStringLine.res",
+    "features": ["WebAPI.Media"],
+    "expectedDiagnostic": "But the record field is of type: WebAPI.VTTCue.lineAndPosition"
+  },
+  {
     "name": "default MessageEvent cannot claim non-null data",
     "fixture": "scripts/fixtures/negative/MessageEventDefaultIsNull.res",
     "features": ["WebAPI.Messaging"],

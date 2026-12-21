@@ -11,6 +11,13 @@ compiler baseline. This alpha is not a stable API; review the migration notes be
 upgrading from earlier prereleases. The release workflow is the source of truth for actual
 versioning and publication.
 
+### WebVTT
+
+- Create and edit native cues with `VTTCue.make`, pass them to tracks with
+  `VTTCue.asTextTrackCue`, and narrow base cues with `VTTCue.classify`.
+  `TextTrackList` and `TextTrackCueList` both expose `get` for indexed access
+  and `asArrayLike` for a live view without copying the list.
+
 ### Migration notes
 
 - `ReadableStream.getReader` and `WritableStream.getWriter` now return distinct,

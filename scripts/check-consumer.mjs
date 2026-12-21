@@ -244,6 +244,11 @@ const checkConsumers = async () => {
           features: ["WebAPI.Navigator", "WebAPI.Media"],
         },
         {
+          name: "WebVTT",
+          fixture: "scripts/consumer-webvtt.res",
+          features: ["WebAPI.Media"],
+        },
+        {
           name: "Fetch-only SafeFetch rejection",
           fixture: "scripts/consumer-safe-fetch-disabled.res",
           features: ["WebAPI.Fetch"],

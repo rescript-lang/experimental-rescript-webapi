@@ -83,7 +83,11 @@ let mediaAccessRequest: (
   ~supportedConfigurations: array<WebAPI.EncryptedMediaExtensionsTypes.mediaKeySystemConfiguration>,
 ) => promise<WebAPI.MediaKeySystemAccess.t> = WebAPI.Navigator.requestMediaKeySystemAccess
 let mediaKeys: WebAPI.MediaKeys.t => WebAPI.MediaKeys.t = value => value
+let textTrackCue: WebAPI.VTTCue.t => WebAPI.TextTrackCue.t = WebAPI.VTTCue.asTextTrackCue
+let vttCue: WebAPI.TextTrackCue.t => option<WebAPI.VTTCue.t> = WebAPI.VTTCue.classify
 let textTrackCueList: WebAPI.TextTrackCueList.t => WebAPI.TextTrackCueList.t = value => value
+let cueView: WebAPI.TextTrackCueList.t => Array.arrayLike<WebAPI.TextTrackCue.t> =
+  WebAPI.TextTrackCueList.asArrayLike
 let performanceEntry: WebAPI.PerformanceEntry.t => WebAPI.PerformanceEntry.t = value => value
 let performanceMark: WebAPI.PerformanceMark.t => WebAPI.PerformanceMark.t = value => value
 let performanceEntries: WebAPI.Performance.Types.performance => array<WebAPI.PerformanceEntry.t> = value =>
