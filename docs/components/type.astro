@@ -33,35 +33,24 @@ function showModule(typeName, filePath) {
   <h3 id={type.name}>{type.name}</h3>
   <div set:html={type.documentation} />
   <Code lang="ReScript" code={type.signature} />
-  {
-    showRecord(type.detail) ? (
-      <Record
-        name={type.name}
-        typesInOwnModule={typesInOwnModule}
-        {...type.detail}
-      />
-    ) : null
-  }
-  {
-    showModule(type.name, filePath) && (
-      <>
-        <h4>Module</h4>
-        <p>
-          There are methods and helpers defined in{" "}
-          <a
-            href={`${import.meta.env.BASE_URL}/${createTypeModuleLink(link, type.name)}`}
-          >
-            {getModuleFileName(type.name)}
-          </a>
-          .
-        </p>
-      </>
-    )
-  }
+  {showRecord(type.detail) ? (
+    <Record name={type.name} typesInOwnModule={typesInOwnModule} {...type.detail} />
+  ) : null}
+  {showModule(type.name, filePath) && (
+    <>
+      <h4>Module</h4>
+      <p>
+        There are methods and helpers defined in{" "}
+        <a href={`${import.meta.env.BASE_URL}/${createTypeModuleLink(link, type.name)}`}>
+          {getModuleFileName(type.name)}
+        </a>
+        .
+      </p>
+    </>
+  )}
 </div>
 <style>
-    .rescript_type {
-      margin-block: 2rem;
-    }
-  </style>
-  
+  .rescript_type {
+    margin-block: 2rem;
+  }
+</style>

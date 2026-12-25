@@ -7,29 +7,26 @@ const details = value.detail?.details || null;
 function showValue(detail) {
   return detail?.kind === "signature" && detail.details?.parameters?.length > 0;
 }
-
 ---
 
 <div class="rescript_value">
   <h3 id={value.name}>{value.name}</h3>
   <div set:html={value.documentation} />
   <Code lang="ReScript" code={value.signature} />
-  {
-    showValue(value.detail) && (
-      <div class="value_detail">
-        <h4>Parameters</h4>
-        {details.parameters.map((p) => (
-          <div class="parameter">
-            {p.label && <span>~{p.label}: </span>}
-            <SignatureItem item={p.type} typesInOwnModule={typesInOwnModule} />
-            {p.optional && <span>=?</span>}
-          </div>
-        ))}
-        <h4>Return type</h4>
-        <SignatureItem item={details.returnType}  typesInOwnModule={typesInOwnModule} />
-      </div>
-    )
-  }
+  {showValue(value.detail) && (
+    <div class="value_detail">
+      <h4>Parameters</h4>
+      {details.parameters.map((p) => (
+        <div class="parameter">
+          {p.label && <span>~{p.label}: </span>}
+          <SignatureItem item={p.type} typesInOwnModule={typesInOwnModule} />
+          {p.optional && <span>=?</span>}
+        </div>
+      ))}
+      <h4>Return type</h4>
+      <SignatureItem item={details.returnType} typesInOwnModule={typesInOwnModule} />
+    </div>
+  )}
 </div>
 
 <style>

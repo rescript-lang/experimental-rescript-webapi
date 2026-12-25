@@ -27,9 +27,7 @@ function typeLink(typePath) {
 const parts = signatureParts(item).map((part) => ({ ...part, link: typeLink(part.path) }));
 ---
 
-<span>
-  {parts.map((part) => part.link ? <a href={part.link}>{part.text}</a> : part.text)}
-</span>
+<span>{parts.map((part) => (part.link ? <a href={part.link}>{part.text}</a> : part.text))}</span>
 <style>
   span {
     display: inline-flex;
