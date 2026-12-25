@@ -553,6 +553,14 @@ raising when that constructor is unavailable in a server or worker environment. 
 iframe may not match. Enable the `WebAPI.HTML` feature for HTML-specific classifiers and
 `WebAPI.Canvas` for `HTMLCanvasElement.classify`.
 
+## Observer records
+
+With `WebAPI.Observers`, construct the options you pass to `IntersectionObserver`,
+`MutationObserver`, and `ResizeObserver` as ordinary records. The browser supplies
+the intersection entries, mutation records, resize entries, and nested resize
+sizes as private records. Read their fields directly. To keep a snapshot, copy
+the values you need into your own type rather than spreading the native record.
+
 ## Visual Viewport
 
 `Window.visualViewport` returns a nullable `WebAPI.VisualViewport.t`. Read

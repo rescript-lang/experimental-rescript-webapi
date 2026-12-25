@@ -58,6 +58,7 @@
     "browser/BindingContracts__test.res",
     "browser/NativeAPI__test.res",
     "browser/NarrowData__test.res",
+    "browser/ObserverEntries__test.res",
     "browser/TextTrackCueList__test.res",
     "browser/TraversalAndMessageEvent__test.res",
     "browser/UnionProjection__test.res",

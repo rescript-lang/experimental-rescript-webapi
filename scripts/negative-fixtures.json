@@ -282,6 +282,78 @@
     "expectedDiagnostic": "This has type:"
   },
   {
+    "name": "a literal cannot construct an intersection observer entry",
+    "fixture": "scripts/fixtures/negative/IntersectionObserverEntryCannotConstruct.res",
+    "features": ["WebAPI.Observers"],
+    "expectedDiagnostic": "Cannot create values of the private type WebAPI.IntersectionObserverTypes.intersectionObserverEntry"
+  },
+  {
+    "name": "an intersection observer entry cannot be copied with a spread",
+    "fixture": "scripts/fixtures/negative/IntersectionObserverEntryCannotSpread.res",
+    "features": ["WebAPI.Observers"],
+    "expectedDiagnostic": "Cannot create values of the private type WebAPI.IntersectionObserverTypes.intersectionObserverEntry"
+  },
+  {
+    "name": "ordinary records cannot coerce into an intersection observer entry",
+    "fixture": "scripts/fixtures/negative/IntersectionObserverEntryCannotCoerce.res",
+    "features": ["WebAPI.Observers"],
+    "expectedDiagnostic": "is private: its values can only be built in the module that defines it"
+  },
+  {
+    "name": "a literal cannot construct a mutation record",
+    "fixture": "scripts/fixtures/negative/MutationRecordCannotConstruct.res",
+    "features": ["WebAPI.Observers"],
+    "expectedDiagnostic": "Cannot create values of the private type WebAPI.MutationObserver.mutationRecord"
+  },
+  {
+    "name": "a mutation record cannot be copied with a spread",
+    "fixture": "scripts/fixtures/negative/MutationRecordCannotSpread.res",
+    "features": ["WebAPI.Observers"],
+    "expectedDiagnostic": "Cannot create values of the private type WebAPI.MutationObserver.mutationRecord"
+  },
+  {
+    "name": "ordinary records cannot coerce into a mutation record",
+    "fixture": "scripts/fixtures/negative/MutationRecordCannotCoerce.res",
+    "features": ["WebAPI.Observers"],
+    "expectedDiagnostic": "is private: its values can only be built in the module that defines it"
+  },
+  {
+    "name": "a literal cannot construct a resize observer entry through ResizeObserver.Types",
+    "fixture": "scripts/fixtures/negative/ResizeObserverEntryCannotConstruct.res",
+    "features": ["WebAPI.Observers"],
+    "expectedDiagnostic": "Cannot create values of the private type WebAPI.ResizeObserver.Types.resizeObserverEntry"
+  },
+  {
+    "name": "a resize observer entry cannot be copied with a spread",
+    "fixture": "scripts/fixtures/negative/ResizeObserverEntryCannotSpread.res",
+    "features": ["WebAPI.Observers"],
+    "expectedDiagnostic": "Cannot create values of the private type WebAPI.ResizeObserverTypes.resizeObserverEntry"
+  },
+  {
+    "name": "ordinary records cannot coerce into a resize observer entry",
+    "fixture": "scripts/fixtures/negative/ResizeObserverEntryCannotCoerce.res",
+    "features": ["WebAPI.Observers"],
+    "expectedDiagnostic": "is private: its values can only be built in the module that defines it"
+  },
+  {
+    "name": "a literal cannot construct a resize observer size through ResizeObserver.Types",
+    "fixture": "scripts/fixtures/negative/ResizeObserverSizeCannotConstruct.res",
+    "features": ["WebAPI.Observers"],
+    "expectedDiagnostic": "Cannot create values of the private type WebAPI.ResizeObserver.Types.resizeObserverSize"
+  },
+  {
+    "name": "a resize observer size cannot be copied with a spread",
+    "fixture": "scripts/fixtures/negative/ResizeObserverSizeCannotSpread.res",
+    "features": ["WebAPI.Observers"],
+    "expectedDiagnostic": "Cannot create values of the private type WebAPI.ResizeObserverTypes.resizeObserverSize"
+  },
+  {
+    "name": "ordinary records cannot coerce into a resize observer size",
+    "fixture": "scripts/fixtures/negative/ResizeObserverSizeCannotCoerce.res",
+    "features": ["WebAPI.Observers"],
+    "expectedDiagnostic": "is private: its values can only be built in the module that defines it"
+  },
+  {
     "name": "resize observer rejects nested callbacks",
     "fixture": "scripts/fixtures/negative/ResizeObserverRejectsCurriedCallback.res",
     "features": ["WebAPI.Observers"],
