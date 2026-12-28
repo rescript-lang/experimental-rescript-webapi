@@ -25,4 +25,4 @@ let input = (event: UiEventsTypes.inputEvent): Null.t<DataTransfer.t> => event.d
 let touches = (event: UiEventsTypes.touchEvent): TouchList.t => event.touches
 
 let beacon = (navigator: Navigator.t, form: FormData.t) =>
-  navigator->Navigator.sendBeacon5(~url="/beacon", ~data=form)
+  navigator->Navigator.sendBeaconWithFormData(~url="/beacon", ~data=form)

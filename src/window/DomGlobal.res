@@ -260,13 +260,7 @@ external clearTimeout: DOM.timeoutId => unit = "clearTimeout"
 /**
 [Read more on MDN](https://developer.mozilla.org/docs/Web/API/Window/setInterval)
 */
-@throws(JsExn)
-external setInterval: (~handler: string, ~timeout: int=?) => int = "setInterval"
-
-/**
-[Read more on MDN](https://developer.mozilla.org/docs/Web/API/Window/setInterval)
-*/
-external setInterval2: (~handler: unit => unit, ~timeout: int=?) => int = "setInterval"
+external setInterval: (~handler: unit => unit, ~timeout: int=?) => int = "setInterval"
 
 /**
 [Read more on MDN](https://developer.mozilla.org/docs/Web/API/Window/clearInterval)

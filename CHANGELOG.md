@@ -102,6 +102,12 @@ versioning and publication.
   (`SubtleCrypto.cryptoKeyPair`). Generic `exportKey` also returns `unknown`; use
   `exportKeyBinary` for `Raw`, `Pkcs8`, or `Spki` formats (`ArrayBuffer.t`), and
   `exportKeyJwk` for `Jwk` format (`JSON.t`).
+- Removed string overload for `Window.setInterval` because it runs a string as code.
+- Removed string overload for `DomGlobal.setInterval` because it runs a string as code.
+- Removed `ReadableStream` overload `Navigator.sendBeacon` because beacons cannot send streams.
+  Renamed remaining overloads after the type they take.
+- Removed string overload `SubtleCrypto.deriveBits2` because it cannot represent a valid derivation
+  algorithm (use `deriveBits` with `algorithmObject`).
 - `DOMTree.element` no longer exposes a generic `className`. Specific HTML interfaces retain a
   string `className`; `SVGElement.t.className` is `SVGElement.svgAnimatedString` with
   `baseVal` and `animVal`.

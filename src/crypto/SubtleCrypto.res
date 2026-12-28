@@ -145,17 +145,6 @@ external deriveBits: (
 ) => promise<ArrayBuffer.t> = "deriveBits"
 
 /**
-[Read more on MDN](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/deriveBits)
-*/
-@send
-external deriveBits2: (
-  t,
-  ~algorithm: string,
-  ~baseKey: cryptoKey,
-  ~length: int=?,
-) => promise<ArrayBuffer.t> = "deriveBits"
-
-/**
 [Read more on MDN](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/importKey)
 */
 @send
