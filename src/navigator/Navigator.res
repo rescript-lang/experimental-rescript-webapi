@@ -109,44 +109,42 @@ type t = DOM.navigator
 [Read more on MDN](https://developer.mozilla.org/docs/Web/API/Navigator/sendBeacon)
 */
 @send
-external sendBeacon: (t, ~url: string, ~data: FileTypes.readableStream<unit>=?) => bool =
+external sendBeaconWithBlob: (t, ~url: string, ~data: FileTypes.blob=?) => bool = "sendBeacon"
+
+/**
+[Read more on MDN](https://developer.mozilla.org/docs/Web/API/Navigator/sendBeacon)
+*/
+@send
+external sendBeaconWithDataView: (t, ~url: string, ~data: DataView.t=?) => bool = "sendBeacon"
+
+/**
+[Read more on MDN](https://developer.mozilla.org/docs/Web/API/Navigator/sendBeacon)
+*/
+@send
+external sendBeaconWithArrayBuffer: (t, ~url: string, ~data: ArrayBuffer.t=?) => bool = "sendBeacon"
+
+/**
+[Read more on MDN](https://developer.mozilla.org/docs/Web/API/Navigator/sendBeacon)
+*/
+@send
+external sendBeaconWithFormData: (t, ~url: string, ~data: FetchTypes.formData=?) => bool =
   "sendBeacon"
 
 /**
 [Read more on MDN](https://developer.mozilla.org/docs/Web/API/Navigator/sendBeacon)
 */
 @send
-external sendBeacon2: (t, ~url: string, ~data: FileTypes.blob=?) => bool = "sendBeacon"
+external sendBeaconWithURLSearchParams: (
+  t,
+  ~url: string,
+  ~data: UrlTypes.urlSearchParams=?,
+) => bool = "sendBeacon"
 
 /**
 [Read more on MDN](https://developer.mozilla.org/docs/Web/API/Navigator/sendBeacon)
 */
 @send
-external sendBeacon3: (t, ~url: string, ~data: DataView.t=?) => bool = "sendBeacon"
-
-/**
-[Read more on MDN](https://developer.mozilla.org/docs/Web/API/Navigator/sendBeacon)
-*/
-@send
-external sendBeacon4: (t, ~url: string, ~data: ArrayBuffer.t=?) => bool = "sendBeacon"
-
-/**
-[Read more on MDN](https://developer.mozilla.org/docs/Web/API/Navigator/sendBeacon)
-*/
-@send
-external sendBeacon5: (t, ~url: string, ~data: FetchTypes.formData=?) => bool = "sendBeacon"
-
-/**
-[Read more on MDN](https://developer.mozilla.org/docs/Web/API/Navigator/sendBeacon)
-*/
-@send
-external sendBeacon6: (t, ~url: string, ~data: UrlTypes.urlSearchParams=?) => bool = "sendBeacon"
-
-/**
-[Read more on MDN](https://developer.mozilla.org/docs/Web/API/Navigator/sendBeacon)
-*/
-@send
-external sendBeacon7: (t, ~url: string, ~data: string=?) => bool = "sendBeacon"
+external sendBeacon: (t, ~url: string, ~data: string=?) => bool = "sendBeacon"
 
 /**
 [Read more on MDN](https://developer.mozilla.org/docs/Web/API/Navigator/getGamepads)

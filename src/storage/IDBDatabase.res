@@ -8,7 +8,7 @@ Returns a new transaction with the given mode ("readonly" or "readwrite") and sc
 external transaction: (
   IndexedDbTypes.idbDatabase,
   ~storeNames: string,
-  ~mode: IndexedDbTypes.idbTransactionMode=?,
+  ~mode: IndexedDbTypes.idbTransactionAccessMode=?,
   ~options: IndexedDbTypes.idbTransactionOptions=?,
 ) => IndexedDbTypes.idbTransaction = "transaction"
 
@@ -20,7 +20,7 @@ Returns a new transaction with the given mode ("readonly" or "readwrite") and sc
 external transaction2: (
   IndexedDbTypes.idbDatabase,
   ~storeNames: array<string>,
-  ~mode: IndexedDbTypes.idbTransactionMode=?,
+  ~mode: IndexedDbTypes.idbTransactionAccessMode=?,
   ~options: IndexedDbTypes.idbTransactionOptions=?,
 ) => IndexedDbTypes.idbTransaction = "transaction"
 

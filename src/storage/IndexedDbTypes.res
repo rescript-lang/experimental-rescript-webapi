@@ -1,8 +1,11 @@
 @@warning("-30")
 
-type idbTransactionMode =
+type idbTransactionAccessMode =
   | @as("readonly") Readonly
   | @as("readwrite") Readwrite
+
+type idbTransactionMode =
+  | ...idbTransactionAccessMode
   | @as("versionchange") Versionchange
 
 type idbTransactionDurability =
