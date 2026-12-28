@@ -74,7 +74,7 @@ external clearMarks: (PerformanceTypes.performance, ~markName: string=?) => unit
 external measure: (
   PerformanceTypes.performance,
   ~measureName: string,
-  ~startOrMeasureOptions: string=?,
+  ~startMark: string=?,
   ~endMark: string=?,
 ) => PerformanceTypes.performanceMeasure = "measure"
 
@@ -82,11 +82,10 @@ external measure: (
 [Read more on MDN](https://developer.mozilla.org/docs/Web/API/Performance/measure)
 */
 @throws(JsExn) @send
-external measure2: (
+external measureWithOptions: (
   PerformanceTypes.performance,
   ~measureName: string,
-  ~startOrMeasureOptions: PerformanceTypes.performanceMeasureOptions=?,
-  ~endMark: string=?,
+  ~options: PerformanceTypes.performanceMeasureOptions,
 ) => PerformanceTypes.performanceMeasure = "measure"
 
 /**

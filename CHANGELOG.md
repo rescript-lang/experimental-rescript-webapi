@@ -108,6 +108,13 @@ versioning and publication.
   Renamed remaining overloads after the type they take.
 - Removed string overload `SubtleCrypto.deriveBits2` because it cannot represent a valid derivation
   algorithm (use `deriveBits` with `algorithmObject`).
+- Removed both arguments from `Document.open_` because they are obsolete and have no effect.
+- Renamed `Performance.measure2` to `measureWithOptions`, removed `~endMark` because passing it with
+  non-empty options throws.
+- Renamed `~startOrMeasureOptions` to `~startMark` in `Performance.measure` because it only takes a
+  mark name.
+- Removed `Versionchange` from the `~mode` values accepted by `IDBDatabase.transaction` and
+  `transaction2` because passing it throws.
 - `DOMTree.element` no longer exposes a generic `className`. Specific HTML interfaces retain a
   string `className`; `SVGElement.t.className` is `SVGElement.svgAnimatedString` with
   `baseVal` and `animVal`.
